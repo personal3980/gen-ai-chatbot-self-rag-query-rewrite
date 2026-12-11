@@ -1,0 +1,6 @@
+openai>=1.66,<3
+pinecone>=10.3,<11
+pypdf>=5,<7
+python-dotenv>=1,<2
+pydantic>=2,<3
+streamlit>=1.42,<2
