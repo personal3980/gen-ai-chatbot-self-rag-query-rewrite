@@ -28,7 +28,7 @@ Fill in `.env` using plain values without trailing backslashes:
 OPENAI_EMBEDDING_API_KEY=your-openai-key
 OPENAI_CHAT_API_KEY=your-openai-key
 OPENAI_EMBEDDING_MODEL=text-embedding-3-small
-OPENAI_CHAT_MODEL=gpt-4.1-mini
+OPENAI_CHAT_MODEL=gpt-6-luna
 OPENAI_EMBEDDING_DIMENSIONS=1024
 PINECONE_API_KEY=your-pinecone-key
 PINECONE_HOST=your-openai-compatible-index-host
@@ -79,7 +79,7 @@ The app shows the answer with citation IDs, source filenames, page numbers, orig
 1. Keep the original question and generate up to three alternative search queries using the chat model.
 2. Embed all queries with `text-embedding-3-small` at 1024 dimensions.
 3. Search Pinecone for each query, then deduplicate child matches by parent ID.
-4. Rerank up to 15 parent candidates using `gpt-4.1-mini`; select the best three relevant parents, or fewer when evidence is limited.
+4. Rerank up to 15 parent candidates using `gpt-6-luna`; select the best three relevant parents, or fewer when evidence is limited.
 5. Ask the same ordinary chat model to answer only from those passages, returning the supporting parent IDs. Python validates those IDs and formats the citations.
 6. Validate citation IDs in Python, then ask the model to check grounding, missing qualifications, and whether the question was fully answered.
 7. On failure, rewrite queries using checker feedback and broaden retrieval from 8 to 12 to 16 children per query. After at most three attempts, return a clear insufficient-evidence response.

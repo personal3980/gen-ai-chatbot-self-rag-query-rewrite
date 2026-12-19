@@ -22,7 +22,7 @@ def setting(name, default=None):
 class Services:
     def __init__(self):
         self.embedding_model = setting("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
-        self.chat_model = setting("OPENAI_CHAT_MODEL", "gpt-4.1-mini")
+        self.chat_model = setting("OPENAI_CHAT_MODEL", "gpt-6-luna")
         self.dimensions = int(setting("OPENAI_EMBEDDING_DIMENSIONS", "1024"))
         self.namespace = setting("PINECONE_NAMESPACE", "company-pdfs")
         self.embed_client = OpenAI(api_key=setting("OPENAI_EMBEDDING_API_KEY"), timeout=45, max_retries=2)
@@ -70,8 +70,10 @@ class Services:
         return [item.embedding for item in sorted(response.data, key=lambda item: item.index)]
 
     def structured(self, instruction, payload, schema):
+        # Luna accepts temperature only with reasoning disabled.
+        options = {"reasoning_effort": "none"} if self.chat_model == "gpt-6-luna" else {}
         result = self.chat_client.chat.completions.parse(
-            model=self.chat_model, temperature=0,
+            model=self.chat_model, temperature=0, **options,
             messages=[{"role": "system", "content": instruction},
                       {"role": "user", "content": payload}], response_format=schema)
         parsed = result.choices[0].message.parsed
